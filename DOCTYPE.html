@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende al Instante - Matemáticas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #f8fafc;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="p-0 m-0">
+
+    <div class="app-container flex flex-col justify-between relative overflow-hidden">
+        
+        <!-- PANTALLA PRINCIPAL -->
+        <div id="main-screen" class="flex-1 flex flex-col">
+            <!-- Encabezado superior (sin barra de estado simulada) -->
+            <div class="bg-[#8cc63f] text-white px-4 pt-6 pb-4 rounded-b-[2rem] shadow-md">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2 bg-white/20 rounded-full px-3 py-1 text-sm font-semibold">
+                        <span class="text-white">Ejercicios de Matemáticas</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-white text-[#8cc63f] text-[10px] font-black px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+                            <i class="fas fa-lock"></i> PREMIUM
+                        </span>
+                        <button class="text-white text-lg"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Opciones -->
+            <div class="p-6 grid grid-cols-2 gap-4 flex-1 content-start">
+                
+                <!-- Teoría -->
+                <button onclick="openScreen('theory-screen')" class="bg-white p-4 rounded-3xl shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center border-b-4 border-slate-100">
+                    <div class="text-5xl mb-3">📚</div>
+                    <span class="font-bold text-slate-700 text-sm">Teoría</span>
+                </button>
+
+                <!-- Evaluaciones -->
+                <button onclick="openScreen('eval-screen')" class="bg-white p-4 rounded-3xl shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center border-b-4 border-slate-100">
+                    <div class="text-5xl mb-3">🐿️</div>
+                    <span class="font-bold text-slate-700 text-sm">Evaluaciones</span>
+                </button>
+
+                <!-- Plan de estudio -->
+                <button onclick="openScreen('plan-screen')" class="bg-white p-4 rounded-3xl shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center border-b-4 border-slate-100 relative">
+                    <span id="badge-plan" class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">4</span>
+                    <div class="text-5xl mb-3">📋</div>
+                    <span class="font-bold text-slate-700 text-sm">Plan de estudio</span>
+                </button>
+
+                <!-- Resultados -->
+                <button onclick="openScreen('results-screen')" class="bg-white p-4 rounded-3xl shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center border-b-4 border-slate-100">
+                    <div class="text-5xl mb-3">✏️</div>
+                    <span class="font-bold text-slate-700 text-sm">Resultados</span>
+                </button>
+
+                <!-- Progreso -->
+                <button onclick="openScreen('progress-screen')" class="bg-white p-4 rounded-3xl shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center border-b-4 border-slate-100">
+                    <div class="text-5xl mb-3">📈</div>
+                    <span class="font-bold text-slate-700 text-sm">Progreso</span>
+                </button>
+
+                <!-- Niños < 5 años -->
+                <button onclick="openScreen('kids-screen')" class="bg-amber-100 p-4 rounded-3xl shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center border-b-4 border-amber-200">
+                    <div class="text-5xl mb-3">🧸</div>
+                    <span class="font-bold text-amber-800 text-sm">Niños < 5 Años</span>
+                    <span class="text-[10px] text-amber-600 font-semibold">Suma, Resta, etc.</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA: EVALUACIONES ================= -->
+        <div id="eval-screen" class="hidden flex-1 flex flex-col bg-slate-50">
+            <div class="bg-[#8cc63f] text-white p-4 flex items-center justify-between shadow-md">
+                <button onclick="backToMain()" class="text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+                <span class="font-bold text-lg">Evaluaciones</span>
+                <div class="w-6"></div>
+            </div>
+
+            <div id="eval-intro" class="p-6 text-center flex-1 flex flex-col justify-center items-center">
+                <div class="text-7xl mb-4">🐿️</div>
+                <h3 class="font-bold text-2xl text-slate-800 mb-2">Examen Rápido</h3>
+                <p class="text-slate-500 text-sm mb-8">Ponte a prueba con 5 preguntas breves para medir tu aprendizaje de hoy.</p>
+                <button onclick="startEvaluation()" class="bg-[#8cc63f] hover:bg-green-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg w-full text-lg active:scale-95 transition-all">
+                    ¡Comenzar Evaluación! 🚀
+                </button>
+            </div>
+
+            <div id="eval-quiz" class="hidden p-6 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="eval-progress" class="text-xs font-bold bg-green-100 text-[#8cc63f] px-3 py-1 rounded-full">Pregunta 1 de 5</span>
+                        <span id="eval-score" class="text-xs font-bold text-slate-500">Puntos: 0</span>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl shadow-sm text-center mb-6 border border-slate-100">
+                        <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">Pregunta</h4>
+                        <p id="eval-question-text" class="text-3xl font-black text-slate-800">¿Cuánto es 5 + 3?</p>
+                    </div>
+
+                    <div id="eval-options-container" class="grid grid-cols-1 gap-3"></div>
+                </div>
+
+                <button onclick="resetEvaluation()" class="text-slate-400 text-xs text-center py-2 hover:underline">Cancelar examen</button>
+            </div>
+
+            <div id="eval-results" class="hidden p-6 text-center flex-1 flex flex-col justify-center items-center">
+                <div id="eval-result-icon" class="text-7xl mb-4">🏆</div>
+                <h3 class="font-bold text-2xl text-slate-800 mb-1">¡Evaluación Finalizada!</h3>
+                <p id="eval-final-score" class="text-lg font-bold text-[#8cc63f] mb-6">Obtuviste: 5/5 Respuestas correctas</p>
+                
+                <button onclick="startEvaluation()" class="bg-[#8cc63f] text-white font-bold py-3 px-6 rounded-xl shadow-md w-full mb-3">
+                    Intentar de nuevo 🔄
+                </button>
+                <button onclick="backToMain()" class="bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-xl w-full">
+                    Volver al Inicio
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA: APRENDE PARA NIÑOS < 5 ================= -->
+        <div id="kids-screen" class="hidden flex-1 flex flex-col bg-amber-50">
+            <div class="bg-amber-400 text-white p-4 flex items-center justify-between shadow-md">
+                <button onclick="backToMain()" class="text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+                <span class="font-bold text-lg">Aprende Jugando 🧸</span>
+                <div class="w-6"></div>
+            </div>
+
+            <div id="kids-menu" class="p-6 flex flex-col gap-4 flex-1 justify-center">
+                <p class="text-center font-bold text-amber-900 text-lg mb-2">¡Elige tu aventura matemática!</p>
+                
+                <button onclick="startKidsGame('suma')" class="bg-white p-5 rounded-2xl shadow flex items-center gap-4 hover:bg-orange-50 border-2 border-orange-300">
+                    <span class="text-4xl">➕</span>
+                    <div class="text-left">
+                        <h4 class="font-bold text-orange-600 text-lg">1. Aprende a Sumar</h4>
+                        <p class="text-xs text-slate-500">¡Junta divertidas frutas!</p>
+                    </div>
+                </button>
+
+                <button onclick="startKidsGame('resta')" class="bg-white p-5 rounded-2xl shadow flex items-center gap-4 hover:bg-blue-50 border-2 border-blue-300">
+                    <span class="text-4xl">➖</span>
+                    <div class="text-left">
+                        <h4 class="font-bold text-blue-600 text-lg">2. Aprende a Restar</h4>
+                        <p class="text-xs text-slate-500">¡Quita manzanas maduras!</p>
+                    </div>
+                </button>
+
+                <button onclick="startKidsGame('multiplicacion')" class="bg-white p-5 rounded-2xl shadow flex items-center gap-4 hover:bg-green-50 border-2 border-green-300">
+                    <span class="text-4xl">✖️</span>
+                    <div class="text-left">
+                        <h4 class="font-bold text-green-600 text-lg">3. Multiplicar</h4>
+                        <p class="text-xs text-slate-500">¡Grupos de dulces!</p>
+                    </div>
+                </button>
+
+                <button onclick="startKidsGame('division')" class="bg-white p-5 rounded-2xl shadow flex items-center gap-4 hover:bg-purple-50 border-2 border-purple-300">
+                    <span class="text-4xl">➗</span>
+                    <div class="text-left">
+                        <h4 class="font-bold text-purple-600 text-lg">4. Dividir / Repartir</h4>
+                        <p class="text-xs text-slate-500">¡Reparte juguetes!</p>
+                    </div>
+                </button>
+            </div>
+
+            <div id="kids-game-area" class="hidden p-6 flex flex-col flex-1 justify-between">
+                <div class="text-center">
+                    <h3 id="game-title" class="text-2xl font-black text-slate-700 capitalize mb-4">Suma</h3>
+                    <div id="visual-exercise" class="bg-white p-6 rounded-3xl shadow-inner min-h-[160px] flex flex-col justify-center items-center gap-4 mb-6"></div>
+                    <p class="text-slate-500 text-sm mb-4">¿Cuántos hay en total?</p>
+                </div>
+                <div id="kids-options" class="grid grid-cols-3 gap-4 mb-6"></div>
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm">
+                    <span id="kids-score" class="font-bold text-slate-600">Puntaje: ⭐ 0</span>
+                    <button onclick="exitKidsGame()" class="bg-red-500 text-white px-4 py-2 rounded-xl text-xs font-bold">Salir al menú</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA: TEORÍA ================= -->
+        <div id="theory-screen" class="hidden flex-1 flex flex-col bg-white">
+            <div class="bg-[#8cc63f] text-white p-4 flex items-center justify-between">
+                <button onclick="backToMain()" class="text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+                <span class="font-bold text-lg">Biblioteca de Teoría</span>
+                <div class="w-6"></div>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-green-500">
+                    <h3 class="font-bold text-slate-800">¿Qué es la Suma?</h3>
+                    <p class="text-sm text-slate-600 mt-1">Sumar es juntar dos o más cosas en un solo grupo.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-blue-500">
+                    <h3 class="font-bold text-slate-800">¿Qué es la Resta?</h3>
+                    <p class="text-sm text-slate-600 mt-1">Restar es quitar cosas de un grupo que ya tenías.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-purple-500">
+                    <h3 class="font-bold text-slate-800">¿Qué es la Multiplicación y División?</h3>
+                    <p class="text-sm text-slate-600 mt-1">Multiplicar es sumar el mismo número varias veces. Dividir es repartir en partes iguales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA: PLAN DE ESTUDIO (DINÁMICO) ================= -->
+        <div id="plan-screen" class="hidden flex-1 flex flex-col bg-white">
+            <div class="bg-[#8cc63f] text-white p-4 flex items-center justify-between">
+                <button onclick="backToMain()" class="text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+                <span class="font-bold text-lg">Tu Plan de Estudio</span>
+                <div class="w-6"></div>
+            </div>
+            <div class="p-6 flex flex-col gap-3">
+                <div class="flex items-center gap-3 p-3 bg-white border rounded-xl" id="plan-item-1">
+                    <input type="checkbox" id="chk-1" disabled class="w-5 h-5 accent-green-600">
+                    <span id="txt-1" class="text-slate-700 font-semibold">1. Completar tu primer ejercicio</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-white border rounded-xl" id="plan-item-2">
+                    <input type="checkbox" id="chk-2" disabled class="w-5 h-5 accent-green-600">
+                    <span id="txt-2" class="text-slate-700 font-semibold">2. Responder 5 preguntas correctas</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-white border rounded-xl" id="plan-item-3">
+                    <input type="checkbox" id="chk-3" disabled class="w-5 h-5 accent-green-600">
+                    <span id="txt-3" class="text-slate-700 font-semibold">3. Completar una Evaluación</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-white border rounded-xl" id="plan-item-4">
+                    <input type="checkbox" id="chk-4" disabled class="w-5 h-5 accent-green-600">
+                    <span id="txt-4" class="text-slate-700 font-semibold">4. Lograr precisión superior al 80%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA: RESULTADOS (REALES) ================= -->
+        <div id="results-screen" class="hidden flex-1 flex flex-col bg-white">
+            <div class="bg-[#8cc63f] text-white p-4 flex items-center justify-between">
+                <button onclick="backToMain()" class="text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+                <span class="font-bold text-lg">Tus Resultados</span>
+                <div class="w-6"></div>
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-bold text-2xl text-slate-800 mb-4">🏆 Tu Rendimiento Real</h3>
+                
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl shadow-inner border">
+                        <p class="text-slate-500 text-xs font-bold uppercase">Aciertos</p>
+                        <p id="res-corrects" class="text-3xl font-black text-[#8cc63f] mt-1">0</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl shadow-inner border">
+                        <p class="text-slate-500 text-xs font-bold uppercase">Fallos</p>
+                        <p id="res-wrongs" class="text-3xl font-black text-red-500 mt-1">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl shadow-inner border mb-4">
+                    <p class="text-slate-500 text-xs font-bold uppercase">Precisión Promedio</p>
+                    <p id="res-accuracy" class="text-4xl font-black text-blue-500 mt-1">0%</p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl shadow-inner border">
+                    <p class="text-slate-500 text-xs font-bold uppercase">Total Respondidas</p>
+                    <p id="res-total" class="text-2xl font-black text-slate-700 mt-1">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA: PROGRESO (REAL) ================= -->
+        <div id="progress-screen" class="hidden flex-1 flex flex-col bg-white">
+            <div class="bg-[#8cc63f] text-white p-4 flex items-center justify-between">
+                <button onclick="backToMain()" class="text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+                <span class="font-bold text-lg">Tu Progreso</span>
+                <div class="w-6"></div>
+            </div>
+            <div class="p-6">
+                <h3 class="font-bold text-slate-700 mb-2 text-center">Nivel de Avance Diario</h3>
+                <p class="text-xs text-slate-400 text-center mb-6">Barra basada en tus aciertos de hoy</p>
+                
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center">
+                    <div class="w-full bg-slate-200 rounded-full h-6 mb-4 overflow-hidden relative">
+                        <div id="progress-bar" class="bg-[#8cc63f] h-6 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="font-bold text-slate-700 text-sm">0 / 20 Aciertos para meta diaria</p>
+                    <div id="progress-star" class="text-4xl mt-3 hidden animate-bounce">⭐</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT GLOBAL INTEGRADO -->
+    <script>
+        const screens = ['main-screen', 'kids-screen', 'theory-screen', 'eval-screen', 'plan-screen', 'results-screen', 'progress-screen'];
+
+        // --- ESTADO GLOBAL DE USUARIO REAL ---
+        const userStats = {
+            totalAnswered: 0,
+            corrects: 0,
+            wrongs: 0,
+            evalsCompleted: 0
+        };
+
+        function openScreen(screenId) {
+            screens.forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            // Actualizar interfaz cuando el usuario entra a estos apartados
+            if (screenId === 'results-screen') updateResultsUI();
+            if (screenId === 'progress-screen') updateProgressUI();
+            if (screenId === 'plan-screen') updatePlanUI();
+        }
+
+        function backToMain() {
+            openScreen('main-screen');
+        }
+
+        // REGISTRO DE DATOS REALES
+        function registerAnswer(isCorrect) {
+            userStats.totalAnswered++;
+            if (isCorrect) {
+                userStats.corrects++;
+            } else {
+                userStats.wrongs++;
+            }
+            updatePlanUI();
+        }
+
+        // --- ACTUALIZACIÓN DE PLAN DE ESTUDIO REAL ---
+        function updatePlanUI() {
+            let pendingCount = 4;
+
+            // Meta 1
+            if (userStats.totalAnswered >= 1) {
+                markPlanCompleted(1);
+                pendingCount--;
+            }
+            // Meta 2
+            if (userStats.corrects >= 5) {
+                markPlanCompleted(2);
+                pendingCount--;
+            }
+            // Meta 3
+            if (userStats.evalsCompleted >= 1) {
+                markPlanCompleted(3);
+                pendingCount--;
+            }
+            // Meta 4
+            const accuracy = userStats.totalAnswered > 0 ? (userStats.corrects / userStats.totalAnswered) * 100 : 0;
+            if (userStats.totalAnswered >= 5 && accuracy >= 80) {
+                markPlanCompleted(4);
+                pendingCount--;
+            }
+
+            // Actualizar notificación del menú
+            const badge = document.getElementById('badge-plan');
+            badge.innerText = pendingCount;
+            if (pendingCount === 0) badge.classList.add('hidden');
+        }
+
+        function markPlanCompleted(num) {
+            document.getElementById(`chk-${num}`).checked = true;
+            document.getElementById(`txt-${num}`).classList.add('line-through', 'text-slate-400');
+            document.getElementById(`plan-item-${num}`).classList.add('bg-green-50');
+        }
+
+        // --- ACTUALIZACIÓN DE RESULTADOS REALES ---
+        function updateResultsUI() {
+            document.getElementById('res-corrects').innerText = userStats.corrects;
+            document.getElementById('res-wrongs').innerText = userStats.wrongs;
+            document.getElementById('res-total').innerText = userStats.totalAnswered;
+
+            const accuracy = userStats.totalAnswered > 0 ? Math.round((userStats.corrects / userStats.totalAnswered) * 100) : 0;
+            document.getElementById('res-accuracy').innerText = `${accuracy}%`;
+        }
+
+        // --- ACTUALIZACIÓN DE PROGRESO REAL ---
+        function updateProgressUI() {
+            const goal = 20; // Meta de 20 respuestas correctas
+            const percentage = Math.min(Math.round((userStats.corrects / goal) * 100), 100);
+            
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').innerText = `${userStats.corrects} / ${goal} Aciertos para meta diaria`;
+            
+            if (percentage >= 100) {
+                document.getElementById('progress-star').classList.remove('hidden');
+            }
+        }
+
+        // --- SISTEMA DE EVALUACIONES ---
+        const evalQuestions = [
+            { q: "¿Cuánto es 4 + 3?", options: [6, 7, 8, 5], correct: 7 },
+            { q: "¿Cuánto es 9 - 4?", options: [5, 4, 6, 3], correct: 5 },
+            { q: "¿Cuánto es 2 × 4?", options: [6, 7, 8, 9], correct: 8 },
+            { q: "¿Cuánto es 10 ÷ 2?", options: [3, 4, 5, 6], correct: 5 },
+            { q: "¿Cuánto es 6 + 6?", options: [11, 12, 13, 10], correct: 12 }
+        ];
+
+        let currentEvalIndex = 0;
+        let evalScore = 0;
+
+        function startEvaluation() {
+            currentEvalIndex = 0;
+            evalScore = 0;
+            document.getElementById('eval-intro').classList.add('hidden');
+            document.getElementById('eval-results').classList.add('hidden');
+            document.getElementById('eval-quiz').classList.remove('hidden');
+            loadEvalQuestion();
+        }
+
+        function resetEvaluation() {
+            document.getElementById('eval-quiz').classList.add('hidden');
+            document.getElementById('eval-results').classList.add('hidden');
+            document.getElementById('eval-intro').classList.remove('hidden');
+        }
+
+        function loadEvalQuestion() {
+            const current = evalQuestions[currentEvalIndex];
+            document.getElementById('eval-progress').innerText = `Pregunta ${currentEvalIndex + 1} de ${evalQuestions.length}`;
+            document.getElementById('eval-score').innerText = `Puntos: ${evalScore}`;
+            document.getElementById('eval-question-text').innerText = current.q;
+
+            const container = document.getElementById('eval-options-container');
+            container.innerHTML = '';
+
+            current.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white p-4 rounded-2xl font-bold text-slate-700 shadow-sm border border-slate-200 hover:border-[#8cc63f] hover:bg-green-50 active:scale-98 transition-all text-left text-lg flex justify-between items-center";
+                btn.innerHTML = `<span>${opt}</span> <i class="fas fa-chevron-right text-slate-300"></i>`;
+                btn.onclick = () => answerEval(opt);
+                container.appendChild(btn);
+            });
+        }
+
+        function answerEval(selected) {
+            const isCorrect = selected === evalQuestions[currentEvalIndex].correct;
+            registerAnswer(isCorrect);
+            
+            if (isCorrect) evalScore++;
+
+            currentEvalIndex++;
+            if (currentEvalIndex < evalQuestions.length) {
+                loadEvalQuestion();
+            } else {
+                userStats.evalsCompleted++;
+                showEvalResults();
+            }
+        }
+
+        function showEvalResults() {
+            document.getElementById('eval-quiz').classList.add('hidden');
+            document.getElementById('eval-results').classList.remove('hidden');
+            
+            document.getElementById('eval-final-score').innerText = `Obtuviste: ${evalScore} de ${evalQuestions.length} Respuestas correctas`;
+            document.getElementById('eval-result-icon').innerText = evalScore >= 4 ? '🏆' : '💪';
+        }
+
+        // --- SISTEMA NIÑOS ---
+        let currentOperation = '';
+        let num1 = 0, num2 = 0, correctAnswer = 0, kidsScore = 0;
+        const fruitEmojis = ['🍎', '🍌', '🍓', '🍊', '🍒', '🧸', '🚗', '⭐'];
+
+        function startKidsGame(operation) {
+            currentOperation = operation;
+            document.getElementById('kids-menu').classList.add('hidden');
+            document.getElementById('kids-game-area').classList.remove('hidden');
+            generateExercise();
+        }
+
+        function exitKidsGame() {
+            document.getElementById('kids-game-area').classList.add('hidden');
+            document.getElementById('kids-menu').classList.remove('hidden');
+        }
+
+        function generateExercise() {
+            const emoji = fruitEmojis[Math.floor(Math.random() * fruitEmojis.length)];
+            const container = document.getElementById('visual-exercise');
+            const title = document.getElementById('game-title');
+            container.innerHTML = '';
+
+            if (currentOperation === 'suma') {
+                num1 = Math.floor(Math.random() * 3) + 1;
+                num2 = Math.floor(Math.random() * 2) + 1;
+                correctAnswer = num1 + num2;
+                title.innerText = "¡Vamos a Sumar!";
+                container.innerHTML = `<div class="flex items-center gap-4 text-3xl font-black"><div>${emoji.repeat(num1)} <span class="block text-xs text-center text-slate-400">(${num1})</span></div><div class="text-amber-500">+</div><div>${emoji.repeat(num2)} <span class="block text-xs text-center text-slate-400">(${num2})</span></div></div>`;
+            } else if (currentOperation === 'resta') {
+                num1 = Math.floor(Math.random() * 3) + 3;
+                num2 = Math.floor(Math.random() * 2) + 1;
+                correctAnswer = num1 - num2;
+                title.innerText = "¡Vamos a Restar!";
+                container.innerHTML = `<div class="flex items-center gap-4 text-3xl font-black"><div>${emoji.repeat(num1)} <span class="block text-xs text-center text-slate-400">Tienes ${num1}</span></div><div class="text-amber-500">-</div><div>${emoji.repeat(num2)} <span class="block text-xs text-center text-slate-400">Quitas ${num2}</span></div></div>`;
+            } else if (currentOperation === 'multiplicacion') {
+                num1 = 2;
+                num2 = Math.floor(Math.random() * 2) + 1;
+                correctAnswer = num1 * num2;
+                title.innerText = "¡Multiplicamos en Grupos!";
+                container.innerHTML = `<div class="text-center font-bold text-slate-600 mb-2">Tenemos ${num1} nidos con ${num2} pajaritos cada uno:</div><div class="flex gap-6 text-3xl"><div class="border-2 border-dashed border-amber-300 p-2 rounded-xl bg-amber-50">${emoji.repeat(num2)}</div><div class="border-2 border-dashed border-amber-300 p-2 rounded-xl bg-amber-50">${emoji.repeat(num2)}</div></div>`;
+            } else if (currentOperation === 'division') {
+                correctAnswer = Math.floor(Math.random() * 2) + 1;
+                num1 = correctAnswer * 2;
+                title.innerText = "¡A compartir y Dividir!";
+                container.innerHTML = `<div class="text-center font-bold text-slate-600 mb-2">Reparte estos ${num1} dulces entre 2 amiguitos 🧑‍🤝‍🧑:</div><div class="text-3xl mb-3">${emoji.repeat(num1)}</div>`;
+            }
+
+            generateOptionButtons();
+        }
+
+        function generateOptionButtons() {
+            const optionsDiv = document.getElementById('kids-options');
+            optionsDiv.innerHTML = '';
+            let options = [correctAnswer];
+            while (options.length < 3) {
+                let wrong = correctAnswer + (Math.random() > 0.5 ? 1 : -1);
+                if (wrong > 0 && !options.includes(wrong)) options.push(wrong);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white border-2 border-slate-200 hover:border-amber-400 text-2xl font-black text-slate-700 p-4 rounded-2xl shadow active:scale-95 transition-all";
+                btn.innerText = opt;
+                btn.onclick = () => checkKidsAnswer(opt);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkKidsAnswer(selected) {
+            const isCorrect = selected === correctAnswer;
+            registerAnswer(isCorrect);
+
+            if (isCorrect) {
+                kidsScore += 10;
+                document.getElementById('kids-score').innerText = `Puntaje: ⭐ ${kidsScore}`;
+                const container = document.getElementById('visual-exercise');
+                container.innerHTML = `<div class="text-6xl animate-bounce">🎉</div><div class="text-green-600 font-bold text-lg">¡Excelente! ¡Lo lograste!</div>`;
+                setTimeout(() => generateExercise(), 1500);
+            } else {
+                alert('¡Casi! Inténtalo contando los dibujitos otra vez ❤️');
+            }
+        }
+    </script>
+</body>
+</html>
